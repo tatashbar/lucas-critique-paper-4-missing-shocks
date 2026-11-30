@@ -1,0 +1,7 @@
+T1 (fake-news form of the finite-state class): 200 random systems, violations 0: PASS
+T2 (one shock identifies Lam, The and horizons 0..m of Gam and h; longer horizons leave the evidence unchanged): violations 0: PASS
+   order d = 1: recurrence q = [-1.2526], largest error of the reconstructed counterfactual over 40 dates 3.12e-02
+   order d = 2: recurrence q = [-1.7021  0.7651], largest error of the reconstructed counterfactual over 40 dates 1.40e-07
+   order d = 3: recurrence q = [-3.0032  2.9798 -0.9955], largest error of the reconstructed counterfactual over 40 dates 1.40e-07
+T3 (indexation model): second singular value of F / first 3.6e-15; rho = 0.386418; theta = -0.7013; pi_0 under the new rule: true 0.7562, finite order (d = 2) 0.7562, least squares 0.8556 (largest error 0.217): PASS
+ALL PASS

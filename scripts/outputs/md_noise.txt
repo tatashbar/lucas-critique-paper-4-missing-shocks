@@ -1,0 +1,8 @@
+== NK: without noise the minimum-distance fit gives q = [-2.09  0.99], rho = 0.0000, largest error of the counterfactual 6.0e-15 (largest |true| 1.757)
+   noise  2%: minimum distance: median error 1.848, 90th percentile 5784788705.984; McKay-Wolf least squares: median 0.901, 90th percentile 0.953; minimum distance closer in 38% of 200 draws
+   noise  5%: minimum distance: median error 6.856, 90th percentile 1550909.531; McKay-Wolf least squares: median 0.980, 90th percentile 1.114; minimum distance closer in 13% of 200 draws
+   noise 20%: minimum distance: median error 11.247, 90th percentile 231711.034; McKay-Wolf least squares: median 1.636, 90th percentile 2.215; minimum distance closer in 20% of 200 draws
+== HY: without noise the minimum-distance fit gives q = [-0.7847], rho = 0.3924, largest error of the counterfactual 9.4e-16 (largest |true| 0.499)
+   noise  2%: minimum distance: median error 1.082, 90th percentile 6326.342; McKay-Wolf least squares: median 0.471, 90th percentile 0.530; minimum distance closer in 40% of 200 draws
+   noise  5%: minimum distance: median error 2.594, 90th percentile 443.185; McKay-Wolf least squares: median 0.550, 90th percentile 0.687; minimum distance closer in 32% of 200 draws
+   noise 20%: minimum distance: median error 1.141, 90th percentile 13.753; McKay-Wolf least squares: median 1.160, 90th percentile 1.589; minimum distance closer in 50% of 200 draws

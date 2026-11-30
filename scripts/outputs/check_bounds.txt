@@ -1,0 +1,9 @@
+Lemma 1 (G = G0 + R W Q', ||W|| <= 1): 400 draws, violations 0: PASS
+Theorem 1 (K = 0 interval, both extremisers): 200 instances, violations 0, largest endpoint error 1.42e-14: PASS
+Theorem 3 (closed-form interval under ||M|| < 1): 200 instances (largest ||M|| 0.922), 100 random admissible G each, violations 0, largest relative endpoint error 3.76e-15: PASS
+Theorem 3 (local search from random starts never exceeds the upper endpoint): 40 instances, violations 0, best (value - centre)/half-width reached 1.000000: PASS
+Proposition 2 (b = 0: every determinate admissible G gives y*): 200 instances, violations 0: PASS
+Theorem 6 (||M|| > 1: values of both signs growing like t; |value| * sigma_min >= 0.98 kap(v1); |l'y| <= bound of part (b)): 50 instances, violations 0, smallest |value| * sigma_min seen 7.828e-03: PASS
+Proposition 8 (least-squares approximation: y_G - y_LS = (I - G K)^-1 G r): 200 instances, violations 0: PASS
+Information: least-squares approximation outside the sharp interval in 13 of 2000 random instances
+ALL PASS

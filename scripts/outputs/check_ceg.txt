@@ -1,0 +1,2 @@
+Calafiore-El Ghaoui (2.46), (2.47) against Theorem 3: 300 random instances with ||M|| < 0.95; their condition Qbar11 > 0 failed in 0; largest relative difference of centre or half-width 6.97e-15: PASS
+ALL PASS

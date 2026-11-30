@@ -1,0 +1,11 @@
+F1 (Proposition 12: one shock of duration >= 2d recovers all horizons of an order-d response): 200 instances, violations 0: PASS
+F2 (Theorem 11 (i): rho, c and gam_0..gam_m identified in the class with one predetermined state; with finite order the counterfactual is recovered): violations 0: PASS
+F3 (Theorem 11 (ii): with rho != 0 the last outcome depends on an unidentified horizon; with rho = 0 neither it nor the determinant does): violations 0: PASS
+
+Economies (H = 12, one shock lasting 7 periods; ball radius = 10% of ||G|| around the reconstructed G)
+ economy                              true y_0   least sq. y_0 (max err)   finite-order y_0 (max err)   ball: ||M||, interval for y_0
+ NK, rule i_t = 1.5 pi_t                1.7572     2.8250 (1.068)          1.7572 (5.3e-15)          3.88, none     [recurrence q = [-2.09  0.99]]
+ NK, rule i_t = 1.5 pi_(t+1)            2.3969     3.3199 (0.923)          2.3969 (3.1e-15)          4.57, none     [recurrence q = [-2.09  0.99]]
+ hybrid (one lag), rule z_t = 1.5 y_t   0.4986     0.1063 (0.473)          0.4986 (2.8e-16)          0.63, [0.355, 0.575]     [rho = 0.3924, c = -3.0e-16, recurrence q = [-0.785]]
+E (finite-order reconstruction reproduces the truth in all three economies; truth inside every ball interval printed): PASS
+ALL PASS

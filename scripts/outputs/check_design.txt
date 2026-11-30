@@ -1,0 +1,7 @@
+part 1: Sherman-Morrison benchmark, 100 exact instances: ok
+part 2: criterion = worst-case error of the best linear estimator over the ball; noiseless limit: ok
+part 3: energy budget, one target: optimum d'(Lam0 + (C/s2) I)^(-1) d with one experiment; 150 instances: ok
+part 4: set of targets: water-filling value and design; 100 instances: ok
+part 5: time-invariant class: trace identity, pulse, duration floor, energy-factor bound; smallest optimised V / V(pulse) found: 0.593: ok
+seed 20261208
+ALL OK

@@ -1,0 +1,4 @@
+Part A (starter interval, exact, both extremisers): 60 instances, violations 0: PASS
+Part B (Theorem 3 without square roots, exact): 60 instances, 25 admissible G each, violations 0; largest (value - centre)^2 / width^2 seen 1.0000: PASS
+Part C (worked example): centre 2/3, half-width^2 1/9, interval [1/3, 1]: PASS
+ALL PASS

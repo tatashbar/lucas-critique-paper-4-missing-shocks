@@ -1,0 +1,18 @@
+H = 12, shock lasts m + 1 = 7 periods, rule i = 1.5 pi; det(I - G K) = (1 - gam_0 phi)^H with gam_0 = -0.100
+identified responses gam_0..gam_6: [-0.1    -0.209  -0.3378 -0.4991 -0.7087 -0.9871 -1.3614]
+true unidentified responses gam_7..: [-1.8681 -2.5565 -3.4937 -4.771  -6.5125]; reference [-1.8776 -2.5896 -3.5716 -4.9259 -6.7938]; truth inside the assumed box: True (with a linear extrapolation instead: False)
+unstructured ball: rho = 4.9397, ||M|| = 13.608
+ t   true     least sq.   Theorem 9 (structured)        Theorem 3 (unstructured)
+ 0   1.7572     2.8250   [  1.4887,   1.9822]     none (not robustly determinate)
+ 1   1.2353     2.2700   [  1.0789,   1.3721]     none (not robustly determinate)
+ 2   0.8697     1.7371   [  0.7872,   0.9447]     none (not robustly determinate)
+ 3   0.6133     1.2836   [  0.5768,   0.6474]     none (not robustly determinate)
+ 4   0.4329     0.9221   [  0.4221,   0.4432]     none (not robustly determinate)
+ 5   0.3054     0.6451     0.3054 (identified)           none (not robustly determinate)
+ 6   0.2147     0.4377     0.2147 (identified)           none (not robustly determinate)
+ 7   0.1493     0.2842     0.1493 (identified)           none (not robustly determinate)
+ 8   0.1016     0.1699     0.1016 (identified)           none (not robustly determinate)
+ 9   0.0659     0.0966     0.0659 (identified)           none (not robustly determinate)
+10   0.0386     0.0498     0.0386 (identified)           none (not robustly determinate)
+11   0.0172     0.0198     0.0172 (identified)           none (not robustly determinate)
+largest error of the least-squares approximation over dates: 1.0679

@@ -1,0 +1,8 @@
+C1 (lower bound on the margin under ||M|| < 1): 200 instances, violations 0, smallest sigma_min / bound seen 1.000: PASS
+C2 (determinacy radius L*): 200 instances, violations 0: PASS
+C3 (Frobenius ball, same closed form with R = r_F I): 200 instances, violations 0, largest relative endpoint error 1.54e-15: PASS
+C4 (square-root-free centre and width agree with the R, M, a, b form): 200 instances, largest relative difference 1.66e-14: PASS
+C5 (scalar outcome: sup = max(V+, V-) for m = 1e-2, 1e-3 against brute force; m * sup -> C): 60 instances, violations 0, largest relative distance of m * sup from C at m = 1e-6 1.53e-06: PASS
+C6 (Theorem 3 is an outer bound for every margin; endpoint attained when the extremiser satisfies the margin): 200 instances, violations 0, endpoints attained within the margin 337 of 400: PASS
+C7 (set centred at a reference response Gref: same closed form with the anchor A B^+ + Gref P): 200 instances, violations 0, largest relative endpoint error 7.65e-15: PASS
+ALL PASS

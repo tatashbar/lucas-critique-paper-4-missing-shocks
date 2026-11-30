@@ -1,0 +1,747 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+% Fonts: Latin Modern with T1 encoding if the package is installed; otherwise the default Computer Modern
+% fonts. Build with: pdflatex --disable-installer (twice).
+\IfFileExists{lmodern.sty}{\usepackage[T1]{fontenc}\usepackage{lmodern}}{}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\emergencystretch=3em
+
+% Number of the paper in the series.
+\newcommand{\papernum}{4}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\tr}{^{\top}}
+\newcommand{\G}{\mathcal{G}}
+\newcommand{\nrm}[1]{\lVert #1\rVert}
+\newcommand{\smin}{\sigma_{\min}}
+\newenvironment{stmt}[1]{\par\medskip\noindent\textbf{#1.}\itshape\ }{\par\medskip}
+\newenvironment{pf}[1]{\par\smallskip\noindent\textit{Proof of #1.}\ }{\hfill$\square$\par\smallskip}
+
+\title{Policy-Rule Counterfactuals after the Lucas Critique,\\ Paper \papernum:
+Missing policy shocks, and what structure can and cannot buy}
+\author{Tohid Atashbar\thanks{International Monetary Fund. The views expressed in this paper are
+those of the author and do not necessarily represent the views of the IMF, its Executive Board, or
+IMF management.}}
+\date{Version v1.0, 30 November 2026}
+\hypersetup{pdfauthor={Tohid Atashbar},
+  pdftitle={Policy-Rule Counterfactuals after the Lucas Critique, Paper \papernum: Missing policy shocks, and what structure can and cannot buy}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A researcher knows the effects of a few policy shocks and wants the outcome under a new feedback rule
+that requires an instrument path outside their span. The main finding of this paper on estimation is
+negative, and its exact results are statements about identification in population. With no structure
+beyond a norm bound on the unobserved part of the response, the identified set of a rule
+counterfactual is an ellipsoid with a closed-form interval for a scalar target; this is a theorem of
+Calafiore and El Ghaoui (2004) on uncertain linear equations, applied. The least-squares approximation
+of McKay and Wolf (2023) can lie outside that interval, its exact error is the rule residual passed
+through the unknown response and the feedback inverse, and in the examples a ball around zero gives no bound for an ordinary rule. If the response is time invariant in the anticipation horizon, which holds exactly
+only in models without predetermined states, a shock identifies the horizons it reaches and nothing
+beyond them: missing shocks are missing horizons. With predetermined states the response is time
+invariant plus a correction of low rank, the form that Auclert, Bard\'oczy, Rognlie and Straub (2021)
+establish for a given model; the shock then also identifies the backward-looking part, but counterfactual outcomes are in
+general not identified without a further restriction. The restriction that linear models
+imply is a linear recurrence across horizons; with it, by the partial-realisation theorem, one shock
+reaching twice the order identifies every rule counterfactual in population. In simulated economies
+this reconstruction is unusable with one shock at measurement error of two per cent, whatever
+restriction on the roots or shrinkage is used, and a test of the order restriction has no power in these experiments; with two shocks of different shapes, at noise of two and five per cent, it beats least squares in one of two economies. Least squares is biased,
+by an amount that depends on the shock path, but stable. For the design of experiments, several short
+shocks never replace one long one. The results say what the standard model implies one shock is
+worth, not that one shock suffices in the data. They have not yet been peer reviewed.
+\end{abstract}
+
+\section{Introduction}
+
+Lucas (1976) argued that estimated relations cannot be used to evaluate a change of the policy rule,
+because they change with the rule. McKay and Wolf (2023) show that in linearised models in which private behaviour depends on policy only
+through the current and expected path of the instrument, the causal effects of policy shocks to the
+prevailing rule suffice to compute outcomes under another rule, provided the effects of shocks at all
+anticipation horizons are known. In practice a few shocks are identified. Their proposal is then to
+choose the combination of available shocks that enforces the new rule ``as well as possible'', in the
+least-squares sense, and they state that its accuracy is ``an inherently application-dependent
+question''. Caravello, McKay and Wolf (2026) fill the missing effects with a fully specified
+structural model disciplined on the available evidence. Neither gives a statement of what the evidence does and does not determine. Paper~2 of this series (Atashbar 2026b) shows that the part of a rule change that is not identified at second order reduces to a first-order problem with missing shocks; that first-order problem is the subject of this paper. Paper~1 (Atashbar 2026a) treats the case in which the instrument is also a signal, which is excluded here by the invariance assumption.
+
+This paper asks that question in a finite-horizon linear setting, in three steps of increasing
+structure, and then asks whether the answer can be used with noisy data. The answer to the last
+question is mostly no, and we say so in the abstract. The paper is short; proofs are in
+Section~\ref{sec:proofs}; every number is produced by a program in the accompanying package,
+except those that Section~\ref{sec:noise} attributes to an independent recomputation, whose program
+is not in the package.
+
+\section{What is known and what is added}\label{sec:known}
+
+\paragraph{Known, and used as such.}
+(a) Theorem~3\,(i)--(iv), Proposition~2 and Theorem~6\,(a) are an application of Calafiore and
+El~Ghaoui (2004): for uncertain linear equations with one full norm-bounded block the solution set is
+exactly a quadratic set (their Lemma~2.1), an ellipsoid in closed form (Corollary~2.3, Remark~2.4),
+and unbounded beyond a threshold (Section~2.3.1). That $\nrm{M}<1$ is also necessary for all
+admissible responses to be determinate is Proposition~5 here. We read that paper and checked by program that its formulas (2.39)--(2.47) give our
+centre and half-width. (b) Lemma~1 is a special case of the completion of a partial matrix to a
+contraction (see Parrott 1978; Davis, Kahan and Weinberger 1982). (c) Proposition~5 is the static
+case of the structured stability radius (see Hinrichsen and Pritchard 1986). (d) The form of
+Theorem~13\,(i) is Proposition~1 of Auclert et al.\ (2021) for a state of dimension $d$; they
+establish it for a given model, as a computing device. Theorem~9\,(i)--(iii) is deconvolution and the
+algebra of the shift, elementary. (e) Proposition~12 is the partial-realisation theorem (see Tether
+1970); in the scalar case, uniqueness of the Pad\'e approximant. (f) Proposition~15 is proved here by the standard arguments of Bayesian $c$-optimal design and of input design for finite impulse responses (see Chaloner 1984; El-Krunz and Studden 1991); we have not read that literature and do not claim its statements as new. (g) Theorem~1 is a textbook exercise; its one-row case is Lemma~4 of Paper~2 of this series (Atashbar 2026b).
+
+\paragraph{Added, as far as a bounded search shows.}
+The formulation of missing shocks as an identified set, and the reading of the closed form (an
+information term times an amplification; an interval that is not centred at the point estimate); the
+exact error of the least-squares approximation and the fact that it can lie outside the set; the
+behaviour under a stability margin (Theorems~6\,(b),\,(c) and~7); the ladder ``no structure, time
+invariance, finite order'' for rule counterfactuals, with the negative Theorem~11 and the exact
+intervals of Theorem~9\,(iv); and the negative finding on estimation.
+
+\paragraph{Not claimed.}
+New mathematics in Sections~\ref{sec:ball} or~\ref{sec:order}; a method of estimation; novelty in
+general (Section~\ref{sec:not}).
+
+\section{Setting}\label{sec:setting}
+
+Finite horizon. $z\in\R^H$ is the path of the policy instrument and $y\in\R^q$ a stacked outcome
+path. Around a baseline $(y_0,z_0)$ the private sector responds by
+\[ y=y_0+G\,(z-z_0),\qquad G\in\R^{q\times H}, \]
+and $G$ does not depend on the policy rule. This is the invariance assumption of McKay and Wolf; it
+is kept throughout and nothing here replaces it. All paths are announced at date $0$.
+
+\emph{Observed:} $k<H$ policy shocks with instrument responses $B\in\R^{H\times k}$ of full column
+rank and outcome responses $A\in\R^{q\times k}$, so that $GB=A$; and the baseline. There is no
+sampling error until Section~\ref{sec:noise}.
+
+\emph{New rule:} $z=Ky+d$; write $e=d-z_0$. An equilibrium under $G$ solves $(I-GK)y=y_0+Ge$. We
+call $G$ \emph{determinate on the finite horizon} if $I-GK$ is invertible, and then
+$y_G=(I-GK)^{-1}(y_0+Ge)$. The target is $\ell\tr y_G$.
+
+\emph{Admissible responses:} for a reference response $G_{\rm ref}$ and a radius $\rho>0$,
+\[ \G=\{G:\ GB=A,\ \nrm{G-G_{\rm ref}}_2\le\rho\},\qquad
+   \G_m=\{G\in\G:\ \smin(I-GK)\ge m\}. \]
+The case $G_{\rm ref}=0$, $\rho=L$ is the simplest one: a norm bound on the whole response. $\rho$ is not
+identified by the data; only its lower limit $\nrm{(A-G_{\rm ref}B)B^+}$ is. $\G$ is a reduced class
+of linear maps, not the set of responses of a family of structural models; sharpness always means
+sharpness within the class named.
+
+\emph{Notation:} $B^+=(B\tr B)^{-1}B\tr$, $P=I-BB^+=QQ\tr$ with $Q$ orthonormal,
+$D_0=(A-G_{\rm ref}B)B^+$, $G_0=AB^++G_{\rm ref}P$ (the anchor), $S=\rho^2I-D_0D_0\tr$, $R=S^{1/2}$,
+$T_0=(I-G_0K)^{-1}$, $y^*=T_0(y_0+G_0e)$, $\beta=Ky^*+e$, $N_1=Q\tr KT_0$, $M=N_1R$,
+$a=RT_0\tr\ell$, $b=Q\tr\beta$, $X=N_1\tr N_1$, $Y=KT_0ST_0\tr K\tr$, $Z=S(I-XS)^{-1}$. Some symbols are used again with another
+meaning in later sections ($\kappa$, $N$, $Q$, $p$, $q$, $s$, $m$, $c$, $C$); they are local to the
+section or statement in which they are defined.
+
+\section{No structure: the identified interval}\label{sec:ball}
+
+\begin{stmt}{Lemma 1}
+$\G$ is nonempty if and only if $\nrm{D_0}\le\rho$, and then
+$\G=\{G_0+RWQ\tr:\ \nrm{W}_2\le1\}$.
+\end{stmt}
+
+\begin{stmt}{Theorem 1 (no feedback)}
+For $K=0$ the set $\{\ell\tr(y_0+Ge):G\in\G\}$ is the interval with centre $\ell\tr(y_0+G_0e)$ and
+half-width $\sqrt{\ell\tr S\ell}\,\nrm{Pe}$, attained, when $\ell\tr S\ell>0$ and $Pe\ne0$, at
+$G_0\pm(S\ell)(Pe)\tr/(\sqrt{\ell\tr S\ell}\,\nrm{Pe})$.
+\end{stmt}
+
+\begin{stmt}{Lemma 2}
+Let $I-G_0K$ be invertible and $G=G_0+RWQ\tr$. (i) $\det(I-GK)=\det(I-G_0K)\det(I-MW)$.
+(ii) $y$ is an equilibrium under $G$ if and only if $y=y^*+T_0RW\xi$ for some $\xi$ with
+$(I-MW)\xi=b$. (iii) If $G$ is determinate, $\ell\tr y_G=\ell\tr y^*+a\tr W(I-MW)^{-1}b$.
+\end{stmt}
+
+\begin{stmt}{Proposition 2}
+The set of equilibria over all admissible $G$ is $y^*+T_0R\,E$ with
+$E=\{v:\nrm{v}\le\nrm{b+Mv}\}$. If $b=0$ then $y_G=y^*$ for every determinate admissible $G$,
+whatever $\rho$. For $G_{\rm ref}=0$, $b=0$ holds if and only if the system $(B-KA)s=Ky_0+e$ of McKay
+and Wolf has an exact solution.
+\end{stmt}
+
+\begin{stmt}{Theorem 3 (an application of Calafiore and El~Ghaoui 2004)}
+Let $\G$ be nonempty, $I-G_0K$ invertible and $\nrm{M}_2<1$. Then
+(i) every admissible $G$ is determinate;
+(ii) $\{y_G\}=y^*+T_0R\,E$, and $E$ is the ellipsoid $\{(v-v_c)\tr\Gamma(v-v_c)\le\tau^2\}$ with
+$\Gamma=I-M\tr M$, $v_c=\Gamma^{-1}M\tr b$, $\tau^2=b\tr(I-MM\tr)^{-1}b$;
+(iii) $\{\ell\tr y_G:G\in\G\}=[c-w,\,c+w]$ with
+\[ c=\ell\tr y^*+a\tr\Gamma^{-1}M\tr b,\qquad
+   w=\sqrt{a\tr\Gamma^{-1}a}\ \sqrt{b\tr(I-MM\tr)^{-1}b}; \]
+(iv) if $a\ne0$ and $b\ne0$ the endpoints are attained at $G_0+RWQ\tr$ with $W=v\xi\tr/\nrm{\xi}^2$,
+$v=v_c\pm\tau\Gamma^{-1}a/\sqrt{a\tr\Gamma^{-1}a}$, $\xi=b+Mv$;
+(v) $c=\ell\tr y^*+\ell\tr T_0ZT_0\tr K\tr P\beta$ and
+$w^2=(\ell\tr T_0ZT_0\tr\ell)\,(\beta\tr P(I-PYP)^{-1}P\beta)$, and $\nrm{M}<1$ if and only if the
+spectral radius of $XS$ is below one;
+(vi) $\nrm{a}\nrm{b}\le w\le\nrm{a}\nrm{b}/(1-\nrm{M}^2)$ and
+$|c-\ell\tr y^*|\le\nrm{a}\nrm{b}\nrm{M}/(1-\nrm{M}^2)$.
+\end{stmt}
+
+\noindent The dictionary to equation (2.4) of Calafiore and El~Ghaoui is: their $A=I-G_0K$,
+$y=y_0+G_0e$, $L=R$, $\Delta=W$, $R_A=-Q\tr K$, $R_y=Q\tr e$, $H=0$. For the set $\G_m$ the interval
+is sharp when $m\le m_0$ (Proposition~4) and an outer bound otherwise.
+
+\begin{stmt}{Proposition 4}
+Under the assumptions of Theorem~3, every admissible $G$ has
+$\smin(I-GK)\ge m_0:=\smin(I-G_0K)\big/\bigl(1+\nrm{R}\nrm{N_1}/(1-\nrm{M})\bigr)$.
+\end{stmt}
+
+\begin{stmt}{Proposition 5 (determinacy radius; the static stability radius)}
+Let $I-G_0K$ be invertible and $X\ne0$. Write $f(\rho)=\nrm{M}^2$ at radius $\rho$, and let $f<1$ at
+the smallest admissible radius. All admissible $G$ are determinate if and only if
+$f(\rho)<1$; $f$ is nondecreasing, and the root $\rho^*$ of $f=1$ equals
+$\min\{\nrm{G-G_{\rm ref}}:GB=A,\ I-GK\ \text{singular}\}$. If $G_{\rm ref}B=A$ then
+$\rho^*=1/\nrm{PK(I-G_{\rm ref}K)^{-1}}$.
+\end{stmt}
+
+\begin{stmt}{Theorem 6}
+Let $I-G_0K$ be invertible, $\nrm{M}>1$, $a\ne0$, $b\ne0$. (a) Over determinate admissible $G$,
+$\ell\tr y_G$ is unbounded above and below. (b) On $\G_m$,
+$|\ell\tr y_G|\le\nrm{\ell}\,(\nrm{y_0+G_0e}+\nrm{R}\nrm{Q\tr e})/m$. (c) If $M\tr b\ne0$, then for
+every $v$ with $v\tr(I-M\tr M)v<0$,
+$\liminf_{m\to0}m\sup_{\G_m}\ell\tr y_G\ge\kappa(v)$ and $\limsup_{m\to0}m\inf_{\G_m}\ell\tr
+y_G\le-\kappa(v)$, where
+$\kappa(v)=\smin(I-G_0K)\,|a\tr v|\,|b\tr Mv|/(\nrm{Rv}\nrm{N_1\tr Mv})$ is positive on an open set
+of such $v$.
+\end{stmt}
+
+\begin{stmt}{Theorem 7 (scalar outcome)}
+Let $q=1$, $\ell=1$, $g_0=G_0$, $\kappa=K$, $r=\sqrt S$, $p=Q\tr\kappa$, $s=Q\tr e$,
+$c_1=y_0+g_0e$, $c_2=1-g_0\kappa\ne0$, $\pi=p\tr s/\nrm{p}^2$, $s_\perp=s-\pi p$. If
+$r\nrm{p}>|c_2|$ and $C:=|c_1+c_2\pi|+\sqrt{r^2-c_2^2/\nrm{p}^2}\,\nrm{s_\perp}>0$, then for all
+sufficiently small $m$, $\sup_{\G_m}y_g=\max(V_+(m),V_-(m))$ with
+\[ V_\pm(m)=\pm\Bigl[c_1+(c_2\mp m)\pi\pm\sqrt{r^2-(c_2\mp m)^2/\nrm{p}^2}\,\nrm{s_\perp}\Bigr]\Big/m, \]
+and $m\sup_{\G_m}y_g\to C$, $m\inf_{\G_m}y_g\to-C$ as $m\to0$.
+\end{stmt}
+
+\begin{stmt}{Proposition 8 (the least-squares approximation)}
+For weights $s\in\R^k$ let $y_s=y_0+As$, $z_s=z_0+Bs$ and $r_s=Ky_s+d-z_s$. For every determinate
+$G$ with $GB=A$,
+\[ y_G-y_s=(I-GK)^{-1}G\,r_s . \]
+\end{stmt}
+
+\paragraph{Reading.} The half-width is an information term $\nrm{a}\nrm{b}$, in which $b$ is the part
+of the required instrument path outside the span of the shocks, times an amplification between $1$
+and $1/(1-\nrm{M}^2)$ governed by the distance of the admissible set from indeterminacy. The interval
+is not centred at the anchor's counterfactual $\ell\tr y^*$. With more shocks the admissible sets,
+hence the intervals, are nested. By Proposition~8 the size of the rule residual alone bounds nothing:
+the error is the residual passed through the unknown $G$ and the feedback inverse; in $13$ of $2{,}000$
+random instances with $\nrm{M}<1$ the least-squares value lay outside the interval of Theorem~3
+(computed). A
+ball around zero contains responses of the wrong sign: for the rule $z_t=1.5\,y_t$ in the example of
+Section~\ref{sec:ex1} it has $\nrm{M}=2.1$ and gives no bound, while a ball around a reference model
+does.
+
+\paragraph{Cases not treated.} $I-G_0K$ singular; $\nrm{M}=1$; $\nrm{M}>1$ with $M\tr b=0$;
+Theorem~7 with $C=0$ and the range of ``small $m$''; $B$ rank deficient or $k\ge H$. For the Frobenius
+ball the results from Proposition~2 on hold with $R$ replaced by $r_FI$,
+$r_F=(\rho^2-\nrm{D_0}_F^2)^{1/2}$; Lemma~1 does not carry over literally, the set being
+$\{G_0+N'Q\tr:\nrm{N'}_F\le r_F\}$ and not a ball of contractions.
+
+\section{Time invariance: missing shocks are missing horizons}\label{sec:ti}
+
+Let $N$ be the $H\times H$ forward shift ($N_{t,t+1}=1$), $N\tr$ the backward shift, and $q=H$. A
+vector $v$ is identified with the polynomial $\sum_tv_tx^{H-1-t}$ modulo $x^H$; then $\gamma(N)v$
+corresponds to $\gamma(x)v(x)$. A shock \emph{reaches date $m$} if $b_m\ne0$ and $b_s=0$ for $s>m$.
+
+\begin{stmt}{Theorem 9 (forward-looking, time-invariant responses)}
+Let $\mathrm{FT}=\{G=\gamma_0I+\gamma_1N+\dots+\gamma_{H-1}N^{H-1}\}$: $y_t$ responds to $z_s$ only
+for $s\ge t$ and only through the anticipation horizon $s-t$. Let the rule be $K=\kappa(N)$.
+(i) For a shock $b$ reaching date $m$,
+$\{G\in\mathrm{FT}:Gb=a\}=\{\gamma:\gamma_j=\gamma_j^*,\ j\le m\}$; the horizons $j>m$ are
+unrestricted; the evidence satisfies $a_t=0$ for $t>m$, a testable restriction of the class.
+(ii) $\det(I-GK)=(1-\gamma_0\kappa_0)^H$: existence and uniqueness of the finite-horizon solution
+depend on $\gamma_0$ only. This is not determinacy in the infinite-horizon sense.
+(iii) $y_t$ depends on $\gamma_0,\dots,\gamma_n$ only, $n=H-1-t$; it is point identified for
+$n\le m$.
+(iv) For $m<n\le2m+1$,
+$y_t=y_t^{\rm id}+\sum_{j=m+1}^{n}D_{n-j}\gamma_j$ where $y_t^{\rm id}$ is the value of $y_t$ when $\gamma_j=0$ for $j>m$ and $D_i$ are the coefficients
+of the polynomial $D=(e+\kappa y_0)/(1-\gamma\kappa)^2$ modulo $x^H$, both computed from
+$\gamma_0,\dots,\gamma_m$. If $|\gamma_j-\gamma^{\rm ref}_j|\le c_j$ for $j>m$, the
+identified set of $y_t$ is the interval with centre $y_t^{\rm id}+\sum_jD_{n-j}\gamma^{\rm ref}_j$
+and half-width $\sum_{j=m+1}^{n}|D_{n-j}|c_j$, attained at a vertex.
+\end{stmt}
+
+\noindent For $n>2m+1$ we give no exact bound. The class $\mathrm{FT}$ is exact only for models
+without predetermined states.
+
+\begin{stmt}{Proposition 10}
+If $G_{t,s}=g_{s-t}$ on both sides of the diagonal ($2H-1$ unknowns), one shock never identifies $G$
+and two generic shocks do. This class does not contain the models of Theorem~11.
+\end{stmt}
+
+\begin{stmt}{Theorem 11 (one predetermined state)}
+Let $\mathrm{PS}=\{G=(I-\varrho N\tr)^{-1}(\gamma(N)+cN\tr)\}$, that is,
+$y_t=\varrho y_{t-1}+cz_{t-1}+\sum_{j\ge0}\gamma_jz_{t+j}$.
+(i) A shock reaching date $m\le H-3$ with $a_{m+1}\ne0$ identifies $\varrho=a_{m+2}/a_{m+1}$,
+$c=(a_{m+1}-\varrho a_m)/b_m$ and $\gamma_0,\dots,\gamma_m$; longer horizons are unrestricted; the
+evidence satisfies $a_t=\varrho a_{t-1}$ for $t\ge m+2$.
+(ii) For $\varrho\ne0$, $\det(I-GK)$ and the outcomes are not, in general, functions of the identified
+parameters.
+\end{stmt}
+
+\noindent Example: the unique bounded solution of $y_t=\alpha y_{t-1}+\beta y_{t+1}-sz_t$, with roots
+$\lambda_1<1<\lambda_2$ of $\beta\lambda^2-\lambda+\alpha=0$ and an instrument path that is zero
+after $H$ dates, is in $\mathrm{PS}$ with $\varrho=\lambda_1$, $c=0$,
+$\gamma_j=-(s/(\beta\lambda_2))\lambda_2^{-j}$.
+
+\begin{stmt}{Theorem 13 ($d$ predetermined states; the form of Auclert et al.)}
+Let $k_t=\Lambda k_{t-1}+\sum_{j\ge0}\Gamma_jz_{t+j}$, $y_t=\Theta k_{t-1}+\sum_{j\ge0}h_jz_{t+j}$,
+$k_{-1}=0$, with $k_t\in\R^d$ and a scalar outcome $y_t$; call this class $\mathrm{ST}_d$.
+(i) $G_{t,s}=G_{t-1,s-1}+F_{t,s}$ with $F_{0,s}=h_s$ and $F_{t,s}=\Theta\Lambda^{t-1}\Gamma_s$ for
+$t\ge1$: below its first row the correction has rank at most $d$.
+(ii) Let the responses of the states be observed without error and in known units. A shock reaching
+date $m\le H-d-2$ whose state responses $k_m,\dots,k_{H-2}$ span $\R^d$ identifies $\Lambda$, $\Theta$
+and $\Gamma_j$, $h_j$ for $j\le m$; longer horizons are unrestricted.
+(iii) For every $d\ge1$ there are two members of $\mathrm{ST}_d$ with the same evidence, the state
+responses included, that differ in $\det(I-GK)$ for some rule or in the outcome for some new
+instrument path: as in
+Theorem~11\,(ii), counterfactual outcomes are in general not identified by the evidence of (ii)
+without a further restriction.
+\end{stmt}
+
+\noindent If the states are not observed, or observed in unknown units, the class is identified at
+best up to a change of basis of the state; that case is not treated.
+
+\section{Finite order: one shock suffices in population}\label{sec:order}
+
+\begin{stmt}{Proposition 12 (by the partial-realisation theorem)}
+Let $\gamma(x)=P(x)/Q(x)$ modulo $x^H$ with $\deg P,\deg Q\le d$ and $Q(0)=1$; equivalently
+$\gamma_j+q_1\gamma_{j-1}+\dots+q_d\gamma_{j-d}=0$ for $j>d$. In the classes $\mathrm{FT}$ and
+$\mathrm{PS}$ a shock reaching date $m\ge2d$ determines $\gamma_j$ for every $j<H$, hence $G$ and the
+counterfactual outcome under every rule $K$. An order that is too small is detectable only if $m>2d$.
+\end{stmt}
+
+\noindent If the forward-looking block of a model is a system of linear difference equations with
+constant coefficients, $Q$ is its characteristic polynomial. In the three-equation New Keynesian
+model of Section~\ref{sec:ex2}, $Q(x)=(1-x)(1-\beta x)-\sigma\kappa x$ and $d=2$.
+
+\begin{stmt}{Proposition 14 (several outcomes)}
+If $p$ outcomes have responses $P_i/Q$ with a common $Q$ of degree $d$, the stacked recurrence
+equations identify $Q$ from a shock reaching date $m\ge d+d/p$, provided the stacked
+$p(m-d)\times d$ matrix of lagged coefficients has rank $d$; the
+counterfactual for a rule responding to all outcomes follows.
+\end{stmt}
+
+\noindent We expect the rank condition to hold generically; this is not proved here.
+
+\noindent Assumed known in Sections~\ref{sec:ti} and~\ref{sec:order}: the invariance of $G$ to the
+rule; exact time invariance; the number of predetermined states and that there are no others; a bound
+on the order; error-free responses.
+
+\section{Design: several short shocks never replace one long one}\label{sec:design}
+
+Suppose anticipated-shock experiments could be chosen, or that existing natural experiments are to be ranked. The arguments below are those of Bayesian $c$-optimal design and of input design for finite impulse responses.
+
+\begin{stmt}{Proposition 15}
+Class $\mathrm{FT}$ with $\nrm{\gamma}\le\rho$; each experiment is an instrument path $b$ whose
+outcome path is observed with independent errors of variance $\sigma^2$ at each date; budget
+$\sum\nrm{b}^2\le C$; target $c\tr\gamma$. Write $X_b=[b,Nb,\dots,N^{H-1}b]$, so that the outcome
+path of experiment $b$ is $X_b\gamma$ plus noise, and $\mathcal M=\sum X_b\tr X_b$, the sum over the
+experiments. The criterion is the worst case over the ball of the mean squared error of the best
+linear estimator of $c\tr\gamma$, which is $V=c\tr(I/\rho^2+\mathcal M/\sigma^2)^{-1}c$. Let
+$\kappa(c)=\sigma_{\max}(c(N))^2/\nrm{c}^2$, where $c(N)=\sum_jc_jN^j$.
+(a) If every experiment reaches at most date $m$, then $V\ge\rho^2\sum_{j>m}c_j^2$ for any number of
+experiments and any budget.
+(b) A single pulse at the last date is optimal for every criterion that does not depend on the
+target (trace, determinant and largest eigenvalue of $(I/\rho^2+\mathcal M/\sigma^2)^{-1}$).
+(c) For a given target every design has $V\ge\nrm{c}^2/(1/\rho^2+\kappa(c)C/\sigma^2)$ with
+$1\le\kappa(c)\le\nrm{c}_1^2/\nrm{c}_2^2$, while the pulse attains $\nrm{c}^2/(1/\rho^2+C/\sigma^2)$.
+(d) The pulse is not always best for a given target: at large noise a path matched to the target
+gains the factor $\kappa(c)$ to first order.
+\end{stmt}
+
+\section{Proofs}\label{sec:proofs}
+
+\begin{pf}{Lemma 1}
+$D=G-G_{\rm ref}$ satisfies $DB=A-G_{\rm ref}B$ if and only if $D=D_0+NQ\tr$, since
+$BB^++QQ\tr=I$ and $Q\tr B=0$. $D_0Q=0$, so $DD\tr=D_0D_0\tr+NN\tr$ and $\nrm{D}\le\rho$ iff
+$NN\tr\preceq S$. Hence $S\succeq0$ is necessary, and then $N=0$ is admissible. $NN\tr\preceq R^2$
+iff $N=RW$ with $\nrm{W}\le1$: if so, $NN\tr=RWW\tr R\preceq R^2$; conversely $\ker S\subseteq\ker
+N\tr$, so $W=R^+N$ satisfies $RW=N$ and $WW\tr\preceq R^+SR^+$, a projector.
+\end{pf}
+
+\begin{pf}{Theorem 1}
+$\ell\tr y_G=\ell\tr(y_0+G_0e)+(R\ell)\tr W(Q\tr e)$; apply the Cauchy--Schwarz inequality, with
+equality at $W=\pm(R\ell)(Q\tr e)\tr/(\nrm{R\ell}\nrm{Q\tr e})$; the ball of contractions is convex.
+\end{pf}
+
+\begin{pf}{Lemma 2}
+$(I-GK)y=y_0+Ge$ reads $(I-G_0K)y=y_0+G_0e+RWQ\tr(Ky+e)$, i.e.\ $y=y^*+T_0RW\xi$ with
+$\xi=Q\tr(Ky+e)=b+MW\xi$; conversely such a $\xi$ gives a solution. For (i),
+$I-GK=(I-G_0K)(I-T_0RWQ\tr K)$ and $\det(I-UV)=\det(I-VU)$.
+\end{pf}
+
+\begin{pf}{Proposition 2}
+$v=W\xi$ satisfies $\nrm{v}\le\nrm{\xi}=\nrm{b+Mv}$. Conversely, for $v\in E$ and
+$\xi=b+Mv\ne0$ take $W=v\xi\tr/\nrm{\xi}^2$; if $\xi=0$ then $v=0=b$. If $b=0$ and $G$ is
+determinate, $\xi=0$. Finally $b=0$ iff $\beta=Bs$ for some $s$; then $y^*=y_0+G_0Bs$ and
+$(B-KG_0B)s=Ky_0+e$; conversely such an $s$ gives $y_0+G_0Bs=y^*$.
+\end{pf}
+
+\begin{pf}{Theorem 3}
+(i) $\nrm{MW}<1$. (ii) Proposition~2, and $\nrm{v}^2\le\nrm{b+Mv}^2$ completed to a square, using
+$b\tr b+b\tr M\Gamma^{-1}M\tr b=b\tr(I-MM\tr)^{-1}b$. (iii), (iv) The support function of the
+ellipsoid; $W$ as in Proposition~2. (v) $R\Gamma^{-1}R=S(I-XS)^{-1}$ and
+$Q(I-Q\tr YQ)^{-1}Q\tr=P(I-PYP)^{-1}P$. (vi) $I\preceq\Gamma^{-1}\preceq(1-\nrm{M}^2)^{-1}I$.
+\end{pf}
+
+\begin{pf}{Proposition 4}
+$I-GK=(I-RWN_1)(I-G_0K)$ and $(I-RWN_1)^{-1}=I+RW(I-MW)^{-1}N_1$.
+\end{pf}
+
+\begin{pf}{Proposition 5}
+$\rho^2X-X^{1/2}D_0D_0\tr X^{1/2}$ increases with $\rho$. If $\nrm{M}=\sigma\ge1$ with
+$Mv_1=\sigma u_1$, then $W=v_1u_1\tr/\sigma$ is a contraction with $I-MW$ singular.
+\end{pf}
+
+\begin{pf}{Theorem 6}
+(a) Take $v_1$ with $v_1\tr(I-M\tr M)v_1<0$ and $a\tr v_1\ne0$; put $v=tv_1$, $\xi=b+Mv$. For large
+$|t|$, $W=v\xi\tr/\nrm{\xi}^2$ is a contraction, $\det(I-MW)=\xi\tr b/\nrm{\xi}^2\ne0$ except for
+one $t$, and $\ell\tr y=\ell\tr y^*+ta\tr v_1$. (b) $\nrm{y_G}\le\nrm{y_0+Ge}/m$. (c) Take in
+addition $b\tr Mv_1\ne0$. $I-G_tK=(I-pr\tr)(I-G_0K)$ with $p=Rv/\nrm{\xi}^2$, $r=N_1\tr\xi$ and
+$1-r\tr p=\xi\tr b/\nrm{\xi}^2$, so
+$\smin(I-G_tK)\ge\mu(t):=\smin(I-G_0K)/(1+\nrm{Rv}\nrm{N_1\tr\xi}/|\xi\tr b|)$ and
+$|t|\mu(t)\to\smin(I-G_0K)|b\tr Mv_1|/(\nrm{Rv_1}\nrm{N_1\tr Mv_1})$; choose $t(m)$ with
+$\mu(t(m))=m$.
+\end{pf}
+
+\begin{pf}{Theorem 7}
+$y=\mathit{num}/\mathit{den}$ with $(\mathit{den},\mathit{num})=(c_2-rw\tr p,\ c_1+rw\tr s)$,
+$\nrm{w}\le1$: an affine image $\mathcal E$ of the ball, hence convex. On $\mathit{den}\ge m$ the
+function is quasi-linear, so its maximum is at an extreme point: on the cut $\mathit{den}=m$, where it
+is $V_+(m)$, or at a boundary point of $\mathcal E$ with $\mathit{den}>m$ at which the line
+$\mathit{num}=\lambda\,\mathit{den}$ through the origin supports the set locally, hence supports the
+convex set $\mathcal E$; such $\lambda$ does not depend on $m$. The same holds on
+$\mathit{den}\le-m$. On $\mathit{den}=0$, $\mathit{num}$ ranges over
+$c_1+c_2\pi\pm\sqrt{r^2-c_2^2/\nrm{p}^2}\,\nrm{s_\perp}$, so $\max(mV_+,mV_-)\to C>0$ and the cuts
+dominate for small $m$.
+\end{pf}
+
+\begin{pf}{Proposition 8}
+$y_s=y_0+G(z_s-z_0)$, so $(I-GK)y_s=y_0+G(e-r_s)=(I-GK)y_G-Gr_s$.
+\end{pf}
+
+\begin{pf}{Theorem 9}
+$N^je_{H-1}=e_{H-1-j}$, so $Gv$ corresponds to $\gamma v$ modulo $x^H$. (i) $b=x^{H-1-m}u(x)$ with
+$u(0)\ne0$; $Gb=a$ fixes $\gamma u$ modulo $x^{m+1}$, hence $\gamma$ modulo $x^{m+1}$, and nothing
+else. (ii) $I-GK=(1-\gamma\kappa)(N)$ is upper triangular with constant diagonal. (iii) The
+coefficient of $x^n$ in $(1-\gamma\kappa)^{-1}(y_0+\gamma e)$. (iv) With
+$\gamma=\gamma_{\rm id}+\delta$, $\delta=O(x^{m+1})$ and $f(g)=(y_0+ge)/(1-g\kappa)$,
+\[ f(\gamma_{\rm id}+\delta)-f(\gamma_{\rm id})-D\delta=
+   \delta^2\kappa(e+\kappa y_0)\big/\bigl((1-\gamma_{\rm id}\kappa)^2(1-(\gamma_{\rm id}+\delta)\kappa)\bigr), \]
+divisible by $x^{2m+2}$. An affine function on a box attains its extremes at vertices.
+\end{pf}
+
+\begin{pf}{Proposition 10}
+For $b_1=e_0$ and $b_2=e_{H-1}$ the two responses list every $g_j$; injectivity of the stacked map is
+a polynomial condition that is not identically false. In $\mathrm{PS}$ the diagonal of $G$ is
+$\gamma_0,\ \gamma_0+\varrho\gamma_1,\dots$, not constant.
+\end{pf}
+
+\begin{pf}{Theorem 11}
+Example: with $y_t=\lambda_1y_{t-1}+x_t$ and $\beta\lambda_2x_t=\beta x_{t+1}-sz_t$ the model
+equation holds at every $t\ge0$, because $\lambda_1+\lambda_2=1/\beta$ and
+$\lambda_1\lambda_2=\alpha/\beta$. (i) $(I-\varrho N\tr)a=\gamma(N)b+cN\tr b$; both terms vanish for
+$t\ge m+2$ and equal $cb_m$ at $t=m+1$; then Theorem~9\,(i). (ii) For $H=3$, $m=0$, $c=0$,
+$K=\kappa_0I$ and $p=1-\kappa_0\gamma_0$,
+$\det(I-GK)=p^3-2\varrho\kappa_0p\gamma_1-\kappa_0\varrho^2\gamma_2$; with $\varrho=1/2$,
+$\kappa_0=1$, $\gamma_0=1/3$, $\gamma_2=0$ it is $-10/27$ for $\gamma_1=1$ and $0$ for
+$\gamma_1=4/9$, the evidence being the same. For $K=0$,
+$\partial y_t/\partial\gamma_{m+1}=\sum_{k\le t}\varrho^{t-k}e_{k+m+1}$, nonzero at the last date for
+all but finitely many $\varrho$ when the new path differs from baseline after date $m$.
+\end{pf}
+
+\begin{pf}{Theorem 13}
+(i) Compare the paths generated by $e_s$ and by $e_{s-1}$ shifted by one date: the same recursion
+from date $1$ on, with initial state $\Gamma_s$ instead of $0$. (ii) For $t>m$, $k_t=\Lambda k_{t-1}$
+and $y_t=\Theta k_{t-1}$, which give $\Lambda$ and $\Theta$ because $k_m,\dots,k_{H-2}$ span $\R^d$;
+then the sequences $k_t-\Lambda k_{t-1}$ and $y_t-\Theta k_{t-1}$ are of the form $\gamma(N)b$, and
+Theorem~9\,(i) applies to each coordinate. (iii) The class $\mathrm{PS}$ is contained in
+$\mathrm{ST}_1$: put $k_t=\varrho y_t+cz_t$; then $y_t=k_{t-1}+\sum_j\gamma_jz_{t+j}$ and
+$k_t=\varrho k_{t-1}+\sum_j(\varrho\gamma_j+c1_{\{j=0\}})z_{t+j}$, so $\Lambda=\varrho$, $\Theta=1$,
+$h=\gamma$, $\Gamma_j=\varrho\gamma_j+c1_{\{j=0\}}$. The state is a function of the observed outcome
+and instrument and of the identified $\varrho$ and $c$. Hence the two members of $\mathrm{PS}$ in the
+proof of Theorem~11\,(ii), which have the same outcome response to the shock and the same
+$\varrho$, $c$, also have the same state response, and they differ in $\det(I-GK)$; likewise two
+members that differ only in $\gamma_{m+1}$ have the same evidence and, for $K=0$, different outcomes.
+For $d>1$ add to both members the same $d-1$ states that do not load on the outcome; the second
+pair exists for every $H$, so it can be taken with $m\le H-d-2$.
+\end{pf}
+
+\begin{pf}{Proposition 12}
+$\gamma_0,\dots,\gamma_m$ are identified by Theorems~9 and~11. The sequence of a response of order at
+most $d$ satisfies the rank condition of the partial-realisation theorem, which gives uniqueness of
+its extension; in the scalar case every solution $q$ of the recurrence equations for $j=d+1,\dots,2d$
+reproduces $\gamma_j$ for all $j$.
+\end{pf}
+
+\begin{pf}{Proposition 14}
+Each of the $p$ sequences obeys the recurrence of $Q$ for $j=d+1,\dots,m$: $p(m-d)$ linear equations
+in the $d$ coefficients of $Q$, with a unique solution when the stacked matrix has rank $d$; this
+needs $p(m-d)\ge d$. Then, $Q$ being known, the recurrence extends each sequence from its terms up to $m$.
+\end{pf}
+
+\begin{pf}{Proposition 15}
+Let $\mathcal A=I/\rho^2+\mathcal M/\sigma^2$. For a linear estimator $\sum_b\alpha_b\tr y_b$ of
+$c\tr\gamma$ the worst case over the ball of the mean squared error is
+$\rho^2\nrm{c-\sum_bX_b\tr\alpha_b}^2+\sigma^2\sum_b\nrm{\alpha_b}^2$, and its minimum over the
+$\alpha_b$ is $V=c\tr\mathcal A^{-1}c$. (a) $N^jb=0$ for
+$j>m$, so the columns $j>m$ of every $X_b$ vanish and $\mathcal A$ is block diagonal with the block
+$I/\rho^2$ on those horizons. (b)
+$\nrm{N^jb}^2=\sum_{t\ge j}b_t^2$, so $\operatorname{trace}X_b\tr X_b=\sum_t(t+1)b_t^2\le H\nrm{b}^2$
+with equality only for a pulse at the last date, for which $X_b\tr X_b=\nrm{b}^2I$; the criteria are
+decreasing, symmetric and convex functions of the eigenvalues of $\mathcal M$, whose sum is at most
+$HC$, so equal eigenvalues $C$ are optimal. (c) By the Cauchy--Schwarz inequality
+$\nrm{c}^4\le(c\tr\mathcal Ac)(c\tr\mathcal A^{-1}c)$, and
+$c\tr X_b\tr X_bc=\nrm{c(N)b}^2\le\sigma_{\max}(c(N))^2\nrm{b}^2$, so
+$c\tr\mathcal Ac\le\nrm{c}^2(1/\rho^2+\kappa(c)C/\sigma^2)$. $\kappa(c)\ge1$ because $c(N)e_{H-1}$ is
+$c$ in reverse order, and $\kappa(c)\le\nrm{c}_1^2/\nrm{c}_2^2$ because $\nrm{N^j}\le1$. (d) To first order in $C/\sigma^2$, $V=\rho^2\nrm{c}^2-\rho^4\nrm{c(N)b}^2/\sigma^2$; over $\nrm{b}^2=C$ the second term is largest for the leading right singular vector of $c(N)$, where it is $\kappa(c)$ times its value at the pulse.
+\end{pf}
+
+\section{Examples and simulations}\label{sec:examples}
+
+All numbers are produced by the programs of the package; all economies are synthetic. Two boundary
+conventions are used and not mixed: (A) a finite horizon with zero terminal values, under which the
+New Keynesian model is exactly in $\mathrm{FT}$; (B) the bounded infinite-horizon solution with an
+instrument path that is zero after $H$ dates, under which the models with a predetermined state are
+exactly in $\mathrm{PS}$, the new rule being in force for $H$ dates.
+
+\subsection{No structure}\label{sec:ex1}
+
+\emph{Exact example.} $q=1$, $H=2$, $B=(1,0)\tr$, $a=-1$, rule $z=(1,1)\tr y$, $y_0=1$,
+$G_{\rm ref}=0$: $y=1/(2-g_2)$ with $g_2$ unknown. For $L^2=2$ the interval is $[1/3,1]$ ($c=2/3$,
+$w=1/3$; the anchor value $1/2$ is not the midpoint). For $L^2=5$, $\nrm{M}=1$ and the values are
+$[1/4,\infty)$. For $L^2=10$ they are $(-\infty,-1]\cup[1/5,\infty)$, and with a margin $m$ the
+supremum is $1/m$.
+
+\emph{Synthetic example.} $H=q=6$; $k$ shocks among the paths $0^t,0.5^t,0.8^t,0.95^t$; rule
+$z_t=\phi y_t$; target the cumulated outcome; ball around zero with $L=1.25\nrm{G}$. For $\phi=0.5$
+the intervals for $k=1,\dots,4$ are $[-9.63,-2.08]$, $[-4.37,-2.32]$, $[-2.48,-2.43]$,
+$[-2.451,-2.437]$ (true value $-2.444$). For $\phi=1.5$, $\nrm{M}=2.1$: no bound. With a ball of
+radius $1.25\nrm{G-G_{\rm ref}}$ around a wrong reference model, $\phi=1.5$ gives $[-2.43,-1.37]$ for
+$k=1$ and $[-1.468,-1.458]$ for $k=4$ (true value $-1.463$).
+
+\subsection{Time invariance and finite order without noise}\label{sec:ex2}
+
+\emph{New Keynesian model.} $y_t=y_{t+1}-(i_t-\pi_{t+1})$, $\pi_t=0.99\,\pi_{t+1}+0.1\,y_t+u_t$,
+$H=12$, outcome inflation, baseline peg after $u_t=0.7^t$, new rule $i_t=1.5\,\pi_t$, one shock
+$b_t=0.6^t$ reaching date $6$. By Theorem~9 the dates $5$ to $11$ are identified exactly. For the
+dates $0$ to $4$ the intervals of Theorem~9\,(iv) are $[1.489,1.982]$, $[1.079,1.372]$,
+$[0.787,0.945]$, $[0.577,0.647]$, $[0.422,0.443]$, containing the true values $1.757$, $1.235$,
+$0.870$, $0.613$, $0.433$, when the unidentified horizons are assumed to lie within $25$ per cent of
+a geometric extrapolation of the identified ones. With a linear extrapolation the truth is outside
+the assumed box and the interval at date $0$ misses the true value: the bounds are as good as the
+restriction. The responses grow by the factor $1.364$ per horizon, so ``decay'' is the wrong
+restriction in this model. The ball containing the box has $\nrm{M}=13.6$.
+
+\emph{Finite order.} With the same shock, Proposition~12 with $d=2$ recovers the recurrence
+$(-2.09,0.99)$, the coefficients of $Q$, and the counterfactual to $5\times10^{-15}$; for the rule
+$i_t=1.5\,\pi_{t+1}$ likewise (true $y_0=2.397$). For the model
+$y_t=0.3\,y_{t-1}+0.6\,y_{t+1}-z_t$ with rule $z_t=1.5\,y_t$ (class $\mathrm{PS}$, $d=1$):
+$\varrho=0.392$, cross-horizon ratio $0.785$, true $y_0=0.499$, recovered. For a New Keynesian model
+with inflation indexation $0.5$, baseline rule $i_t=1.5\,\pi_t+\nu_t$ and new rule $2.5\,\pi_t$
+($H=40$, shock reaching date $8$): the correction $F$ of Theorem~13 has rank one to
+$4\times10^{-15}$, $\varrho=0.3864$, and with $d=2$ the counterfactual path is recovered to
+$1.4\times10^{-7}$ (error $0.03$ with $d=1$). With a discounted Euler equation,
+$y_t=\alpha y_{t+1}-(i_t-\pi_{t+1})$, the response is still of order $2$ with
+$Q=(1-\alpha x)(1-0.99x)-0.1x$, identified from a shock reaching date $4$; the growth factor per
+horizon is $1.364$, $1.347$, $1.310$, $1.263$ for $\alpha=1,0.97,0.9,0.8$.
+
+\subsection{Least squares depends on the shock path}
+
+Error of the least-squares approximation at date $0$ for shocks reaching date $6$ ($H=12$):
+
+\begin{center}\small
+\begin{tabular}{lcccccc}
+\toprule
+economy (true $y_0$) & constant & hump & $0.3^t$ & $0.6^t$ & $0.8^t$ & $0.95^t$\\
+\midrule
+New Keynesian, $i=1.5\pi$ (1.757) & 0.45 & 0.47 & 2.76 & 1.07 & 0.08 & 0.35\\
+New Keynesian, $i=1.5\pi_{+1}$ (2.397) & 0.62 & 0.67 & 2.48 & 0.92 & 0.07 & 0.52\\
+hybrid, $z=1.5y$ (0.499) & 0.73 & 0.89 & 0.54 & 0.39 & 0.13 & 0.59\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Noise}\label{sec:noise}
+
+$H=12$, shock $0.6^t$ reaching date $8$; independent normal errors on the observed response with
+standard deviation $2$, $5$ and $20$ per cent of its largest value. These levels are illustrative and
+not calibrated to a study. The error reported is the largest over the twelve dates; the true paths
+peak at $1.76$ and $0.50$. The derivative of the counterfactual path with respect to the observed
+response has norm $158$ (New Keynesian) and $226$ (hybrid) for the reconstruction, against $4.6$ and
+$1.2$ for least squares.
+
+\emph{The estimators.} All structured estimators are minimum distance on a grid: for every grid point
+of the denominator coefficients (and of $\varrho$ in the hybrid economy) the numerator is fitted by
+least squares, and the point with the smallest residual sum of squares is the estimate. There are no
+starting values and no local refinement, and no fit is discarded: every draw enters every statistic
+(no draw gave a singular $I-GK$). ``Free'': $(q_1,q_2)$ on $45\times29$ points of
+$[-2.6,-0.4]\times[0,1.4]$ in the New Keynesian economy; $(q_1,\varrho)$ on $45\times37$ points of
+$[-1.2,-0.1]\times[0,0.9]$ in the hybrid one. ``Roots'': $Q=(1-\alpha x)(1-\beta x)-sx$ with
+$\alpha\in[0.8,1]$ ($11$ points), $\beta\in\{0.97,0.99,1\}$, $s\in[0.02,0.30]$ ($15$ points); in the
+hybrid economy $\varrho\in[0,0.9]$ and cross-horizon ratio in $[0.5,0.95]$ ($19$ points).
+``Shrinkage'': the free grid with the penalty $\nrm{\theta-\theta_{\rm ref}}^2/\tau^2$, $\tau=0.1$,
+added to the residual sum of squares divided by the noise variance, where $\theta$ is the grid point
+and $\theta_{\rm ref}$ a deliberately wrong reference: $(q_1,q_2)=(-2.14,0.99)$, that is $s=0.15$
+instead of $0.10$, in the New Keynesian economy, and $(q_1,\varrho)=(-0.70,0.30)$ instead of
+$(-0.785,0.392)$ in the hybrid one. ``Two shocks'': the free grid with a second shock $0.9^t$ reaching
+date $8$ and independent errors; least squares then also uses both shocks.
+
+Median error and, in parentheses, the share of draws with error above $10$, in per cent, over $3{,}000$
+draws:
+
+\begin{center}\small
+\begin{tabular}{llcccccc}
+\toprule
+ & noise & free & roots & shrinkage & least sq. & two shocks & least sq., two\\
+\midrule
+NK & 2\% & 1.03 (35) & 0.55 (28) & 0.50 (30) & 0.90 (0) & 0.09 (0.4) & 0.13 (0)\\
+NK & 5\% & 5.5$^{\ast}$ (48) & 1.72 (42) & 1.61 (41) & 0.98 (0) & 0.25 (14) & 0.32 (0)\\
+NK & 20\% & 9.7$^{\ast}$ (50) & 5.2 (39) & 4.5 (39) & 1.62 (0) & 1.73 (40) & 1.09 (0)\\
+hybrid & 2\% & 0.22 (30) & 0.16 (25) & 0.12 (22) & 0.47 (0) & 0.01 (0) & 0.13 (0)\\
+hybrid & 5\% & 0.60 (42) & 0.54 (41) & 0.46 (35) & 0.55 (0) & 0.03 (0.3) & 0.21 (0)\\
+hybrid & 20\% & 0.88 (15) & 1.07 (20) & 0.63 (24) & 1.14 (0) & 0.11 (22) & 0.66 (0)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent $^{\ast}$ Not a reproducible statistic; see ``What is fragile in these numbers'' below.
+
+\noindent \emph{Reading.} With one shock a structured estimator can have a lower median than least
+squares ($0.55$ and $0.50$ against $0.90$ in the New Keynesian economy at $2$ per cent, and all three
+in the hybrid economy at $2$ and $20$ per cent), but in every row between $15$ and $50$ per cent of its draws have an error
+above $10$, many times the size of the true path; for least squares no draw has an error above $10$
+and the $90$th percentile is at most $2.2$. So with one shock no structured estimator beats least squares in median and tail together.
+With two shocks, at $2$ and $5$ per cent, the structured estimator beats two-shock least squares in
+median and tail in the hybrid economy and in the median only in the New Keynesian one; at $20$ per
+cent it is not reliable in either. A second shock helps plain least squares more than structure helps
+with one shock ($0.90$ to $0.13$).
+
+\emph{What is fragile in these numbers.} The errors of the structured estimators are so dispersed
+that statistics near the edge of the bad draws are not reproducible, and we do not report them as
+findings. Where close to half of the draws are bad the median itself moves: in the New Keynesian economy, over
+consecutive blocks of $300$ draws of our program, the median of the free estimator ranges from $0.91$
+to $1.16$ at $2$ per cent and from $3.3$ to $16$ at $5$ per cent. At $5$ and $20$ per cent the median
+of the free estimator is not a reproducible statistic: an independent program gave between $1.9$ and
+$44$ at $5$ per cent, depending on the seed and the grid; only the share of bad draws ($48$ per cent
+here, $48$ to $58$ per cent there) and the ranking against least squares are reported as findings. The $90$th percentile of the two-shock
+estimator at $5$ per cent lies where its bad draws begin ($14$ per cent of draws) and is $1.0\times10^{3}$ and $2.6\times10^{3}$ for two seeds on our grid, $4.7$ on the narrower
+grid below, and $0.87$ in the independent recomputation. The range of the grid is itself a
+restriction: a wider grid lets more draws reach roots that put $I-GK$ close to singular. On the
+narrower grid $[-2.6,-1.4]\times[0.5,1.5]$ the free estimator at $5$ per cent has $39$ instead of $48$
+per cent of draws above $10$ in our program, and the two-shock estimator $9$ instead of $14$ per cent. An independent recomputation with its own program and that narrower grid gave, at
+$2$ per cent, medians $0.93$, $0.52$, $0.90$, $0.10$, $0.13$ for the free, roots, least-squares,
+two-shock and two-shock least-squares columns, and at $5$ per cent $1.9$, $1.74$, $0.99$, $0.27$,
+$0.32$; the ranking is the same, and the ranking and the shares of bad draws are what the conclusions
+rest on.
+
+\emph{Order test.} Minimum-distance residual sum of squares over the noise variance, which is taken
+as known, against a chi-square with $H-(2d_0+1)$ degrees of freedom at the $5$ per cent level; the
+minimiser is the grid above ($85$ points for $d_0=1$) followed by a local refinement; $500$ draws.
+``Order at most $1$'', which is false, is rejected in $4.2$, $6.4$ and $4.2$ per cent of draws at noise
+$1$, $2$ and $5$ per cent: the test has no power. ``Order at most $2$'', which is true, is rejected in
+$4.0$, $4.2$ and $4.0$ per cent. A coarse grid inflates the statistic: the independent
+recomputation, on a coarser grid, rejected the true order in $8.7$ and $12.0$ per
+cent of $150$ draws at $2$ and $5$ per cent, and the false order in $3.3$ and $5.3$ per cent.
+
+The heavy tails come from draws whose fitted roots put $I-GK$ close to singular; a restriction on that
+margin was not tried.
+
+\section{What this says about practice}\label{sec:practice}
+
+Least squares is biased, by between $0.07$ and $2.8$ at date $0$ in these economies depending on how close the available shock path is to the path the new rule requires (the largest error over dates is bigger for some paths, for example $1.33$ against $0.54$), and it is stable. The structured
+reconstruction removes the bias in population and is unusable with one noisy shock. The recurrence
+across horizons is the property of the standard model that the literature on the forward-guidance
+puzzle questions; under discounting the class and the order survive and the roots are identified in
+population, but the responses still grow with the horizon in the parameterisations above. Fujiwara
+and Pagan (2024) argue that the responses to news shocks which the method of McKay and Wolf needs
+cannot be recovered from data when there are more shocks than observables, and that the method
+requires policy to act through the interest-rate channel only. Our statements need less than pure
+news shocks, since any observed instrument path reaching date $m$ will do, but they do need an
+identified policy shock with observed instrument and outcome responses; see also Adams and Barrett
+(2025) on the mixture of horizons in empirical shocks. Caravello, McKay and Wolf (2026) fill the
+missing horizons with a fully specified structural model; Sections~\ref{sec:ti}
+and~\ref{sec:order} say what a structural property alone identifies, and Section~\ref{sec:noise} why
+that is not yet a method. Related work that restricts attention to the identified part of the policy
+space includes Barnichon and Mesters (2023) and Kitagawa and Martinalli (2026). Weak identification
+when matching impulse responses is documented by Canova and Sala (2009); see also Komunjer and Ng
+(2011).
+
+\section{What is not established}\label{sec:not}
+
+Novelty of any statement. We read Calafiore and El~Ghaoui (2004), Auclert et al.\ (2021, Section~3),
+McKay and Wolf (2023, published article without its supplement, and a working-paper version),
+Caravello, McKay and Wolf (drafts of March and September 2026, the passages on extrapolation and on
+equilibrium selection), Fujiwara and Pagan (2024, abstract, summary and conclusion), and parts of
+Barnichon and Mesters (working paper). We did not read Tether (1970), Hinrichsen and Pritchard
+(1986), Parrott (1978), Davis, Kahan and Weinberger (1982), Chaloner (1984), El-Krunz and Studden
+(1991), Canova and Sala (2009), Komunjer and Ng (2011); of Adams and Barrett (2025) and Kitagawa and
+Martinalli (2026) we read abstracts and parts. Works not read are cited with ``see'', and their
+bibliographic data were verified against public records (Crossref and the issuing institutions), not against the works themselves.
+
+Also not established: the exact constant of the $1/m$ law for vector outcomes; infinite-horizon
+statements; vector outcomes in Theorems~9 to~13 beyond Proposition~14; a stable estimator; inference;
+noise calibrated to data; heterogeneous-agent models, in which the correction $F$ is not exactly of
+low rank; sign restrictions; whether the invariance assumption holds.
+
+\section{How this work was carried out}
+
+This work was carried out by the author with extensive use of the AI system Claude (Anthropic) and
+his own tool, Economic Modeling Studio (``The Studio''),
+\url{https://github.com/tatashbar/Economic-Modeling-Studio}, under the author's direction and
+step-by-step guidance. The author chose the problem, directed the work at each stage, decided which
+results to pursue, set the standards of verification, and required independent re-derivations,
+exact computations and adversarial readings before a claim was kept. Under that direction the AI
+system was used to derive and check proofs, to write the programs, to run the computations and to
+draft the text. The proofs and the survey of the
+literature were each read again independently; these readings relied on the same AI system and may
+therefore share blind spots. The author is responsible for the content and for any errors. The
+results have not yet been peer reviewed.
+
+\paragraph{Licence.} Text: CC BY 4.0. Programs: MIT License.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} Adams, J. J., and P. Barrett (2025). What are empirical monetary policy shocks?
+Estimating the term structure of policy news. IMF Working Paper 2025/128. doi:10.5089/9798229015233.001.
+\bibitem{refA1} Atashbar, T. (2026a). Policy-rule counterfactuals after the Lucas critique, Paper 1: When the policy instrument is also a signal. Version 1.0, Zenodo, \url{https://doi.org/10.5281/zenodo.24672023}.
+\bibitem{refA2} Atashbar, T. (2026b). Policy-rule counterfactuals after the Lucas critique, Paper 2: What a rule change requires at second order. Version 1.0, Zenodo, \url{https://doi.org/10.5281/zenodo.24672186}.
+\bibitem{ref2} Auclert, A., B. Bard\'oczy, M. Rognlie and L. Straub (2021). Using the sequence-space
+Jacobian to solve and estimate heterogeneous-agent models. \emph{Econometrica} 89(5), 2375--2408.
+doi:10.3982/ECTA17434.
+\bibitem{ref3} Barnichon, R., and G. Mesters (2023). A sufficient statistics approach for macro policy.
+\emph{American Economic Review} 113(11), 2809--2845. doi:10.1257/aer.20220581.
+\bibitem{ref4} Calafiore, G., and L. El~Ghaoui (2004). Ellipsoidal bounds for uncertain linear equations
+and dynamical systems. \emph{Automatica} 40(5), 773--787. doi:10.1016/j.automatica.2004.01.001.
+\bibitem{ref5} Canova, F., and L. Sala (2009). Back to square one: identification issues in DSGE models.
+\emph{Journal of Monetary Economics} 56(4), 431--449. doi:10.1016/j.jmoneco.2009.03.014.
+\bibitem{ref6} Caravello, T. E., A. McKay and C. K. Wolf (2026). Evaluating monetary policy
+counterfactuals: when do we need structural models? NBER Working Paper 32988 (September 2024, revised
+September 2026). doi:10.3386/w32988.
+\bibitem{ref7} Chaloner, K. (1984). Optimal Bayesian experimental design for linear models.
+\emph{Annals of Statistics} 12(1), 283--300. doi:10.1214/aos/1176346407.
+\bibitem{ref8} Davis, C., W. M. Kahan and H. F. Weinberger (1982). Norm-preserving dilations and their
+applications to optimal error bounds. \emph{SIAM Journal on Numerical Analysis} 19(3), 445--469.
+doi:10.1137/0719029.
+\bibitem{ref9} El-Krunz, S. M., and W. J. Studden (1991). Bayesian optimal designs for linear regression
+models. \emph{Annals of Statistics} 19(4), 2183--2208. doi:10.1214/aos/1176348392.
+\bibitem{ref10} Fujiwara, I., and A. Pagan (2024). Re-examining what we can learn about counterfactual
+results from time series regression. CAMA Working Paper 44/2024, Australian National University.
+\bibitem{ref11} Hinrichsen, D., and A. J. Pritchard (1986). Stability radius for structured perturbations
+and the algebraic Riccati equation. \emph{Systems \& Control Letters} 8(2), 105--113.
+doi:10.1016/0167-6911(86)90068-X.
+\bibitem{ref12} Kitagawa, T., and S. Martinalli (2026). Evidence-based policy choice in macroeconomics.
+arXiv:2610.27405.
+\bibitem{ref13} Komunjer, I., and S. Ng (2011). Dynamic identification of dynamic stochastic general
+equilibrium models. \emph{Econometrica} 79(6), 1995--2032. doi:10.3982/ECTA8916.
+\bibitem{ref14} Lucas, R. E., Jr. (1976). Econometric policy evaluation: a critique.
+\emph{Carnegie-Rochester Conference Series on Public Policy} 1, 19--46. doi:10.1016/S0167-2231(76)80003-6.
+\bibitem{ref15} McKay, A., and C. K. Wolf (2023). What can time-series regressions tell us about policy
+counterfactuals? \emph{Econometrica} 91(5), 1695--1725. doi:10.3982/ECTA21045.
+\bibitem{ref16} Parrott, S. (1978). On a quotient norm and the Sz.-Nagy--Foia\c{s} lifting theorem.
+\emph{Journal of Functional Analysis} 30(3), 311--328. doi:10.1016/0022-1236(78)90060-5.
+\bibitem{ref17} Tether, A. J. (1970). Construction of minimal linear state-variable models from finite
+input-output data. \emph{IEEE Transactions on Automatic Control} AC-15(4), 427--436.
+doi:10.1109/TAC.1970.1099514.
+\end{thebibliography}
+
+\end{document}

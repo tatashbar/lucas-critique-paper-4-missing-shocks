@@ -1,0 +1,13 @@
+P1  least-squares approximation: error at date 0 / largest error over dates, by shock path
+   NK, i = 1.5 pi (true y_0 = 1.757):  constant: 0.45 / 0.45;  hump: 0.47 / 0.47;  geometric 0.3: 2.76 / 2.76;  geometric 0.6: 1.07 / 1.07;  geometric 0.8: 0.08 / 0.20;  geometric 0.95: 0.35 / 0.35
+   NK, i = 1.5 pi(+1) (true y_0 = 2.397):  constant: 0.62 / 0.62;  hump: 0.67 / 0.67;  geometric 0.3: 2.48 / 2.48;  geometric 0.6: 0.92 / 0.92;  geometric 0.8: 0.07 / 0.11;  geometric 0.95: 0.52 / 0.52
+   hybrid, z = 1.5 y (true y_0 = 0.499):  constant: 0.73 / 0.73;  hump: 0.89 / 0.89;  geometric 0.3: 0.54 / 1.33;  geometric 0.6: 0.39 / 0.47;  geometric 0.8: 0.13 / 0.22;  geometric 0.95: 0.59 / 0.59
+P2  discounted Euler equation (sigma = 1, kappa = 0.1, beta = 0.99)
+   alpha = 1.0: recurrence from one shock [-2.09  0.99] (model: [-2.09  0.99]); largest error of the extended responses 1.1e-13; growth factor across horizons 1/min root = 1.364
+   alpha = 0.97: recurrence from one shock [-2.06    0.9603] (model: [-2.06    0.9603]); largest error of the extended responses 2.0e-13; growth factor across horizons 1/min root = 1.347
+   alpha = 0.9: recurrence from one shock [-1.99   0.891] (model: [-1.99   0.891]); largest error of the extended responses 1.7e-13; growth factor across horizons 1/min root = 1.310
+   alpha = 0.8: recurrence from one shock [-1.89   0.792] (model: [-1.89   0.792]); largest error of the extended responses 5.8e-14; growth factor across horizons 1/min root = 1.263
+P3  test of the order (New Keynesian economy, true order 2)
+   noise 1%: 'order at most 1' rejected in 4.2% of 500 draws (power); 'order at most 2' rejected in 4.0% (size, nominal 5%)
+   noise 2%: 'order at most 1' rejected in 6.4% of 500 draws (power); 'order at most 2' rejected in 4.2% (size, nominal 5%)
+   noise 5%: 'order at most 1' rejected in 4.2% of 500 draws (power); 'order at most 2' rejected in 4.0% (size, nominal 5%)

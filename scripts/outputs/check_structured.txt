@@ -1,0 +1,6 @@
+S1 (one shock of duration m identifies gam_0..gam_m and nothing else): violations 0: PASS
+S2 (det(I - G K) = (1 - gam_0 kap_0)^H): violations 0: PASS
+S3 (dates with n <= m identified; for n <= 2m+1 affine with coefficients D; box interval exact and attained; inside the unstructured interval): violations 0: PASS
+S4 (information): structured half-width / unstructured half-width over 365 cases: median 0.139, largest 0.767
+S5 (two-sided time-invariant class: rank 2H-1 with two shocks, H with one): violations 0: PASS
+ALL PASS

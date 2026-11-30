@@ -1,0 +1,14 @@
+check_exact exit 0 seconds 4
+check_bounds exit 0 seconds 24
+check_margin exit 0 seconds 31
+check_ceg exit 0 seconds 3
+check_structured exit 0 seconds 4
+check_finite_order exit 0 seconds 3
+check_states exit 0 seconds 4
+check_design exit 0 seconds 39
+example exit 0 seconds 1
+example_nk exit 0 seconds 1
+check_noise exit 0 seconds 5
+estimators exit 0 seconds 153
+extra_checks exit 0 seconds 82
+md_noise exit 0 seconds 526

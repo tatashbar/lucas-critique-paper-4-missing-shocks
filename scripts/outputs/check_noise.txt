@@ -1,0 +1,21 @@
+== NK (class FT, order 2); largest |true counterfactual| 1.757
+   N1 order test d' = 1: smallest / largest singular value of the recurrence equations 8.6e-03
+   N1 order test d' = 2: smallest / largest singular value of the recurrence equations 3.8e-16
+   N1 order test d' = 3: smallest / largest singular value of the recurrence equations 3.1e-16
+   N2 sensitivity of the counterfactual path to the observed response (spectral norm of the derivative): finite order 158.0, least squares 4.6; condition number of the recurrence system 89.5
+   N3 noise  2%: finite order: median error 8.769, 90th percentile 7302337922.734; least squares: median 0.899, 90th percentile 0.957; finite order closer in 31% of 500 draws
+   N3 noise  5%: finite order: median error 121.362, 90th percentile 1589655209.277; least squares: median 0.972, 90th percentile 1.114; finite order closer in 7% of 500 draws
+   N3 noise 20%: finite order: median error 16.260, 90th percentile 41375193.593; least squares: median 1.657, 90th percentile 2.201; finite order closer in 20% of 500 draws
+   N4 noise 5%, order 1 imposed instead of 2: median error 99.165, 90th percentile 251040388.667
+   N4 noise 5%, order 3 imposed instead of 2: median error 71.857, 90th percentile 119656465.079
+== HY (class PS, order 1); largest |true counterfactual| 0.499
+   N1 order test d' = 1: smallest / largest singular value of the recurrence equations 7.4e-15
+   N1 order test d' = 2: smallest / largest singular value of the recurrence equations 6.2e-15
+   N1 order test d' = 3: smallest / largest singular value of the recurrence equations 5.5e-15
+   N2 sensitivity of the counterfactual path to the observed response (spectral norm of the derivative): finite order 226.1, least squares 1.2; condition number of the recurrence system 1.0
+   N3 noise  2%: finite order: median error 6.271, 90th percentile 19888.744; least squares: median 0.467, 90th percentile 0.522; finite order closer in 3% of 500 draws
+   N3 noise  5%: finite order: median error 7.683, 90th percentile 10208441.095; least squares: median 0.550, 90th percentile 0.669; finite order closer in 4% of 500 draws
+   N3 noise 20%: finite order: median error 8.966, 90th percentile 2700969.832; least squares: median 1.130, 90th percentile 1.562; finite order closer in 26% of 500 draws
+   N4 noise 5%, order 2 imposed instead of 1: median error 8.622, 90th percentile 26891260.736
+V1 (two outcomes, one instrument, shock of duration m = 3): common recurrence [-2.09  0.99]; largest error of the reconstructed counterfactual for the rule i = 0.5 y + 1.5 pi 1.8e-15: PASS
+ALL PASS (exact statements; the Monte Carlo lines are information)
