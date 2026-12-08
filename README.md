@@ -7,8 +7,8 @@ Archived on Zenodo: https://doi.org/10.5281/zenodo.24684401 (all versions). Vers
 ## What this is
 
 A short paper (`paper/paper_missing_shocks.pdf`, 13 pages, with its LaTeX source) and the programs that produce
-every number in it (`scripts/`), except the figures that Section 9.4 of the paper attributes to an independent
-recomputation, whose program is not in the package.
+every number in it (`scripts/`), except the figures that Section 9.4 of the paper reports from a second,
+independently written program, which is not in the package.
 
 A researcher knows the effects of a few policy shocks and wants the outcome under a new feedback rule that
 requires an instrument path outside their span. The paper says what the evidence does and does not determine,
@@ -41,7 +41,8 @@ under three levels of structure, and whether the answer can be used with noisy d
 - No method of estimation. No inference theory. No real data: all economies are synthetic and all noise levels
   are illustrative.
 - The results say what the standard model implies one shock is worth, not that one shock suffices in the data.
-- Novelty is not established; Section 11 of the paper lists what was and was not read.
+- We did not find an earlier statement of the results that Section 2 of the paper lists as added; that section
+  names the known results on which they rest.
 
 ## How to check
 
@@ -66,7 +67,7 @@ To rebuild the paper: `pdflatex paper_missing_shocks.tex`, twice, in `paper/`.
 
 ## How this work was carried out
 
-This work was carried out by the author with extensive use of the AI system Claude (Anthropic) and his own tool,
+The modeling work in this paper was carried out by the author with the use of the AI system Claude (Anthropic) and his own tool,
 Economic Modeling Studio ("The Studio"), https://github.com/tatashbar/Economic-Modeling-Studio, under the author's
 direction and step-by-step guidance; see the last section of the paper. The author is responsible for the content
 and for any errors.

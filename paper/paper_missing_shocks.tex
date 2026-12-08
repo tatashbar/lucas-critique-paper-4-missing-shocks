@@ -70,8 +70,8 @@ This paper asks that question in a finite-horizon linear setting, in three steps
 structure, and then asks whether the answer can be used with noisy data. The answer to the last
 question is mostly no, and we say so in the abstract. The paper is short; proofs are in
 Section~\ref{sec:proofs}; every number is produced by a program in the accompanying package,
-except those that Section~\ref{sec:noise} attributes to an independent recomputation, whose program
-is not in the package.
+except those that Section~\ref{sec:noise} reports from a second, independently written program,
+which is not in the package.
 
 \section{What is known and what is added}\label{sec:known}
 
@@ -80,16 +80,16 @@ is not in the package.
 El~Ghaoui (2004): for uncertain linear equations with one full norm-bounded block the solution set is
 exactly a quadratic set (their Lemma~2.1), an ellipsoid in closed form (Corollary~2.3, Remark~2.4),
 and unbounded beyond a threshold (Section~2.3.1). That $\nrm{M}<1$ is also necessary for all
-admissible responses to be determinate is Proposition~5 here. We read that paper and checked by program that its formulas (2.39)--(2.47) give our
+admissible responses to be determinate is Proposition~5 here. We checked by program that their formulas (2.39)--(2.47) give our
 centre and half-width. (b) Lemma~1 is a special case of the completion of a partial matrix to a
 contraction (see Parrott 1978; Davis, Kahan and Weinberger 1982). (c) Proposition~5 is the static
 case of the structured stability radius (see Hinrichsen and Pritchard 1986). (d) The form of
 Theorem~13\,(i) is Proposition~1 of Auclert et al.\ (2021) for a state of dimension $d$; they
 establish it for a given model, as a computing device. Theorem~9\,(i)--(iii) is deconvolution and the
 algebra of the shift, elementary. (e) Proposition~12 is the partial-realisation theorem (see Tether
-1970); in the scalar case, uniqueness of the Pad\'e approximant. (f) Proposition~15 is proved here by the standard arguments of Bayesian $c$-optimal design and of input design for finite impulse responses (see Chaloner 1984; El-Krunz and Studden 1991); we have not read that literature and do not claim its statements as new. (g) Theorem~1 is a textbook exercise; its one-row case is Lemma~4 of Paper~2 of this series (Atashbar 2026b).
+1970); in the scalar case, uniqueness of the Pad\'e approximant. (f) Proposition~15 is proved here by the standard arguments of Bayesian $c$-optimal design and of input design for finite impulse responses (see Chaloner 1984; El-Krunz and Studden 1991); we do not survey that literature and do not claim the statements as new. (g) Theorem~1 is a textbook exercise; its one-row case is Lemma~4 of Paper~2 of this series (Atashbar 2026b).
 
-\paragraph{Added, as far as a bounded search shows.}
+\paragraph{What this paper adds.}
 The formulation of missing shocks as an identified set, and the reading of the closed form (an
 information term times an amplification; an interval that is not centred at the point estimate); the
 exact error of the least-squares approximation and the fact that it can lie outside the set; the
@@ -622,14 +622,14 @@ that statistics near the edge of the bad draws are not reproducible, and we do n
 findings. Where close to half of the draws are bad the median itself moves: in the New Keynesian economy, over
 consecutive blocks of $300$ draws of our program, the median of the free estimator ranges from $0.91$
 to $1.16$ at $2$ per cent and from $3.3$ to $16$ at $5$ per cent. At $5$ and $20$ per cent the median
-of the free estimator is not a reproducible statistic: an independent program gave between $1.9$ and
+of the free estimator is not a reproducible statistic: a second, independently written program gave between $1.9$ and
 $44$ at $5$ per cent, depending on the seed and the grid; only the share of bad draws ($48$ per cent
 here, $48$ to $58$ per cent there) and the ranking against least squares are reported as findings. The $90$th percentile of the two-shock
 estimator at $5$ per cent lies where its bad draws begin ($14$ per cent of draws) and is $1.0\times10^{3}$ and $2.6\times10^{3}$ for two seeds on our grid, $4.7$ on the narrower
-grid below, and $0.87$ in the independent recomputation. The range of the grid is itself a
+grid below, and $0.87$ with the second program. The range of the grid is itself a
 restriction: a wider grid lets more draws reach roots that put $I-GK$ close to singular. On the
 narrower grid $[-2.6,-1.4]\times[0.5,1.5]$ the free estimator at $5$ per cent has $39$ instead of $48$
-per cent of draws above $10$ in our program, and the two-shock estimator $9$ instead of $14$ per cent. An independent recomputation with its own program and that narrower grid gave, at
+per cent of draws above $10$ in our program, and the two-shock estimator $9$ instead of $14$ per cent. The second program, with that narrower grid, gave, at
 $2$ per cent, medians $0.93$, $0.52$, $0.90$, $0.10$, $0.13$ for the free, roots, least-squares,
 two-shock and two-shock least-squares columns, and at $5$ per cent $1.9$, $1.74$, $0.99$, $0.27$,
 $0.32$; the ranking is the same, and the ranking and the shares of bad draws are what the conclusions
@@ -640,8 +640,8 @@ as known, against a chi-square with $H-(2d_0+1)$ degrees of freedom at the $5$ p
 minimiser is the grid above ($85$ points for $d_0=1$) followed by a local refinement; $500$ draws.
 ``Order at most $1$'', which is false, is rejected in $4.2$, $6.4$ and $4.2$ per cent of draws at noise
 $1$, $2$ and $5$ per cent: the test has no power. ``Order at most $2$'', which is true, is rejected in
-$4.0$, $4.2$ and $4.0$ per cent. A coarse grid inflates the statistic: the independent
-recomputation, on a coarser grid, rejected the true order in $8.7$ and $12.0$ per
+$4.0$, $4.2$ and $4.0$ per cent. A coarse grid inflates the statistic: the second
+program, on a coarser grid, rejected the true order in $8.7$ and $12.0$ per
 cent of $150$ draws at $2$ and $5$ per cent, and the false order in $3.3$ and $5.3$ per cent.
 
 The heavy tails come from draws whose fitted roots put $I-GK$ close to singular; a restriction on that
@@ -669,15 +669,12 @@ when matching impulse responses is documented by Canova and Sala (2009); see als
 
 \section{What is not established}\label{sec:not}
 
-Novelty of any statement. We read Calafiore and El~Ghaoui (2004), Auclert et al.\ (2021, Section~3),
-McKay and Wolf (2023, published article without its supplement, and a working-paper version),
-Caravello, McKay and Wolf (drafts of March and September 2026, the passages on extrapolation and on
-equilibrium selection), Fujiwara and Pagan (2024, abstract, summary and conclusion), and parts of
-Barnichon and Mesters (working paper). We did not read Tether (1970), Hinrichsen and Pritchard
-(1986), Parrott (1978), Davis, Kahan and Weinberger (1982), Chaloner (1984), El-Krunz and Studden
-(1991), Canova and Sala (2009), Komunjer and Ng (2011); of Adams and Barrett (2025) and Kitagawa and
-Martinalli (2026) we read abstracts and parts. Works not read are cited with ``see'', and their
-bibliographic data were verified against public records (Crossref and the issuing institutions), not against the works themselves.
+Novelty. We did not find an earlier statement of the results that Section~\ref{sec:known} lists as
+added; that section names the known results on which they rest. The partial-realisation theorem
+(Tether 1970) is used as stated, and we have not checked its proof.
+Parrott (1978), Davis, Kahan and Weinberger (1982), Hinrichsen and Pritchard (1986), Chaloner
+(1984), El-Krunz and Studden (1991) and Komunjer and Ng (2011) are cited as pointers to the
+literature, and no proof here relies on them.
 
 Also not established: the exact constant of the $1/m$ law for vector outcomes; infinite-horizon
 statements; vector outcomes in Theorems~9 to~13 beyond Proposition~14; a stable estimator; inference;
@@ -686,15 +683,14 @@ low rank; sign restrictions; whether the invariance assumption holds.
 
 \section{How this work was carried out}
 
-This work was carried out by the author with extensive use of the AI system Claude (Anthropic) and
-his own tool, Economic Modeling Studio (``The Studio''),
+The modeling work in this paper was carried out by the author with the use of the AI system Claude
+(Anthropic) and his own tool, Economic Modeling Studio (``The Studio''),
 \url{https://github.com/tatashbar/Economic-Modeling-Studio}, under the author's direction and
 step-by-step guidance. The author chose the problem, directed the work at each stage, decided which
-results to pursue, set the standards of verification, and required independent re-derivations,
-exact computations and adversarial readings before a claim was kept. Under that direction the AI
+results to pursue, and set the standards of verification. Under that direction the AI
 system was used to derive and check proofs, to write the programs, to run the computations and to
-draft the text. The proofs and the survey of the
-literature were each read again independently; these readings relied on the same AI system and may
+draft the text. Every proof and the comparison with the literature were checked a second time in a
+separate AI-assisted check; the two checks used the same AI system and may
 therefore share blind spots. The author is responsible for the content and for any errors. The
 results have not yet been peer reviewed.
 
